@@ -12,20 +12,22 @@ public class Main {
         boolean isRunning = true;
         int choice;
 
-        while (isRunning){
+        while (isRunning) {
             System.out.println("=== Port Container Management System ===");
             System.out.println("[1] Store container (push)");
             System.out.println("[2] View port containers");
             System.out.println("[3] Register arriving ship (enqueue)");
             System.out.println("[4] View waiting ships");
             System.out.println("[5] Load next ship (pop container + poll ship)");
+            System.out.println("[6] Search container by ID");
+            System.out.println("[7] View statistics");
             System.out.println("[0] Exit");
             System.out.print("Choose option: ");
             choice = scanner.nextInt();
             scanner.nextLine();
             System.out.println();
 
-            switch(choice){
+            switch (choice) {
                 case 1:
                     storeContainer();
                     break;
@@ -41,6 +43,12 @@ public class Main {
                 case 5:
                     loadNextShip();
                     break;
+                case 6:
+                    searchContainer();
+                    break;
+                case 7:
+                    viewStatistics();
+                    break;
                 case 0:
                     System.out.println("Goodbye!");
                     isRunning = false;
@@ -50,6 +58,7 @@ public class Main {
             }
         }
     }
+
     private static void storeContainer() {
         System.out.print("Enter container ID: ");
         String id = scanner.nextLine();
@@ -63,7 +72,8 @@ public class Main {
         System.out.println("Stored: " + container);
         System.out.println();
     }
-    private static void viewContainers(){
+
+    private static void viewContainers() {
         if (containerStack.isEmpty()) {
             System.out.println("No containers in port.");
             return;
@@ -75,7 +85,8 @@ public class Main {
         System.out.println("← BOTTOM");
         System.out.println();
     }
-    private static void registerShip(){
+
+    private static void registerShip() {
         System.out.print("Enter ship name: ");
         String name = scanner.nextLine();
         System.out.print("Enter captain name: ");
@@ -86,25 +97,27 @@ public class Main {
         System.out.println("Registered: " + ship);
         System.out.println();
     }
-    private static void viewShips(){
-        if(shipQueue.isEmpty()){
+
+    private static void viewShips() {
+        if (shipQueue.isEmpty()) {
             System.out.println("No ships currently waiting.");
             System.out.println();
             return;
         }
         System.out.println("\nFRONT →");
-        for(Ship ship: shipQueue){
+        for (Ship ship : shipQueue) {
             System.out.println(ship);
         }
         System.out.println("← REAR");
         System.out.println();
     }
-    private static void loadNextShip(){
-        if(containerStack.isEmpty()){
+
+    private static void loadNextShip() {
+        if (containerStack.isEmpty()) {
             System.out.println("No containers available for loading.");
             return;
         }
-        if(shipQueue.isEmpty()){
+        if (shipQueue.isEmpty()) {
             System.out.println("No ships waiting for loading.");
             return;
         }
@@ -115,6 +128,33 @@ public class Main {
         System.out.println("Loaded: " + container + " → " + ship);
         System.out.println("Remaining containers: " + containerStack.size());
         System.out.println("Remaining ships waiting: " + shipQueue.size());
+        System.out.println();
+    }
+
+    private static void searchContainer() {
+        if (containerStack.isEmpty()) {
+            System.out.println("No containers in port.");
+            return;
+        }
+        System.out.print("Enter container ID to search: ");
+        String searchId = scanner.nextLine();
+        boolean found = false;
+        for (Container container : containerStack) {
+            if (container.getId().equalsIgnoreCase(searchId)) {
+                System.out.println("Found: " + container);
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Container with ID " + searchId + " not found.");
+        }
+        System.out.println();
+    }
+
+    private static void viewStatistics() {
+        System.out.println("Total containers in port: " + containerStack.size());
+        System.out.println("Total ships waiting: " + shipQueue.size());
         System.out.println();
     }
 }
