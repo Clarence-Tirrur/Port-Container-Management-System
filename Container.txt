@@ -1,14 +1,61 @@
 public class Container {
     private String id;
     private String description;
-    private String weight;
+    private double weight;
 
-    public Container(String id, String description, String weight){
+    public Container(String id, String description, double weight) {
         this.id = id;
         this.description = description;
         this.weight = weight;
     }
-    public String toString(){
+
+    public String getId() {
+        return id;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setWeight(double weight) {
+        if (weight >= 0) {
+            this.weight = weight;
+        } else {
+            throw new IllegalArgumentException("Weight cannot be negative.");
+        }
+    }
+
+    @Override
+    public String toString() {
         return id + " | " + description + " | " + weight;
+    }
+
+    public boolean isHeavierThan(Container other) {
+        return this.weight > other.weight;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Container)) return false;
+        Container other = (Container) obj;
+        return this.id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
 }
