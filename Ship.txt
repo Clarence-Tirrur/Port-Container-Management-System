@@ -2,11 +2,51 @@ public class Ship {
     private String name;
     private String captain;
 
-    public Ship(String name, String captain){
+    public Ship(String name, String captain) {
         this.name = name;
         this.captain = captain;
     }
-    public String toString(){
+
+    public String getName() {
+        return name;
+    }
+
+    public String getCaptain() {
+        return captain;
+    }
+
+    public void setName(String name) {
+        if (name != null && !name.trim().isEmpty()) {
+            this.name = name;
+        } else {
+            throw new IllegalArgumentException("Ship name cannot be empty.");
+        }
+    }
+
+    public void setCaptain(String captain) {
+        if (captain != null && !captain.trim().isEmpty()) {
+            this.captain = captain;
+        } else {
+            throw new IllegalArgumentException("Captain name cannot be empty.");
+        }
+    }
+
+    @Override
+    public String toString() {
         return name + " | " + captain;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Ship)) return false;
+        Ship other = (Ship) obj;
+        return this.name.equalsIgnoreCase(other.name) &&
+               this.captain.equalsIgnoreCase(other.captain);
+    }
+
+    @Override
+    public int hashCode() {
+        return (name.toLowerCase() + captain.toLowerCase()).hashCode();
     }
 }
